@@ -1,59 +1,511 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# PHP_laravel12_laravel_task_runnerrr
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+## Project Description
 
-## About Laravel
+PHP_laravel12_laravel_task_runnerrr is a Laravel 12 based Task Runner application that demonstrates how to integrate and use the `protonemedia/laravel-task-runner` package.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+This project provides a practical implementation of:
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+- Laravel Task CRUD Operations
+- Live Search Functionality
+- Task Execution System
+- Running Artisan Commands using Task Runner
+- Blade UI Integration
+- Task Dispatching System
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+The application allows users to create, update, delete, and search tasks while also demonstrating how Laravel Task Runner can execute custom shell commands and Artisan commands from inside a Laravel application.
 
-## Learning Laravel
+---
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+# Features
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Task CRUD
+- Create Task
+- View Task List
+- Edit Task
+- Delete Task
 
-## Laravel Sponsors
+## Live Search
+- Search tasks instantly without page reload
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+## Laravel Task Runner
+- Create custom tasks
+- Dispatch tasks
+- Execute Artisan commands
+- Run shell commands
 
-### Premium Partners
+## UI Features
+- Responsive Blade UI
+- Simple and clean interface
+- Task table layout
+- Edit and create form UI
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+---
 
-## Contributing
+# Technologies Used
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+- PHP 8.2
+- Laravel 12
+- MySQL
+- Blade Template Engine
+- HTML
+- CSS
+- Protonemedia Laravel Task Runner
+- Composer
+- Laravel Artisan CLI
 
-## Code of Conduct
+---
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+# Package Used
 
-## Security Vulnerabilities
+Install package:
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+```bash
+composer require protonemedia/laravel-task-runner
+```
 
-## License
+Package:
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+```text
+protonemedia/laravel-task-runner
+```
+
+---
+
+# Installation Steps
+
+## STEP 1: Create Laravel 12 Project
+
+Open terminal / CMD and run:
+
+```bash
+composer create-project laravel/laravel PHP_laravel12_laravel_task_runnerrr "12.*"
+```
+
+Go inside project:
+
+```bash
+cd PHP_laravel12_laravel_task_runnerrr
+```
+
+### Explanation
+
+Creates a fresh Laravel 12 application and moves into the project directory.
+
+---
+
+# STEP 2: Database Setup
+
+Update `.env` file:
+
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=task_runner
+DB_USERNAME=root
+DB_PASSWORD=
+```
+
+Create database in MySQL/phpMyAdmin:
+
+```text
+task_runner
+```
+
+Run migration:
+
+```bash
+php artisan migrate
+```
+
+### Explanation
+
+Configures MySQL database connection and creates Laravel default tables.
+
+---
+
+# STEP 3: Install Laravel Task Runner Package
+
+Run:
+
+```bash
+composer require protonemedia/laravel-task-runner
+```
+
+### Explanation
+
+Installs the Laravel Task Runner package for executing shell commands and Artisan commands through Laravel tasks.
+
+---
+
+# STEP 4: Publish Configuration
+
+Run:
+
+```bash
+php artisan vendor:publish --provider="ProtoneMedia\LaravelTaskRunner\ServiceProvider"
+```
+
+### Explanation
+
+Publishes the task-runner configuration file.
+
+---
+
+# STEP 5: Create Task Model + Migration
+
+Run:
+
+```bash
+php artisan make:model Task -m
+```
+
+Open migration file:
+
+```php
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run migrations.
+     */
+    public function up(): void
+    {
+        Schema::create('tasks', function (Blueprint $table) {
+
+            $table->id();
+
+            $table->string('title');
+
+            $table->text('description')->nullable();
+
+            $table->string('priority')->default('medium');
+
+            $table->timestamps();
+        });
+    }
+
+    /**
+     * Reverse migrations.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('tasks');
+    }
+};
+```
+
+Run migration:
+
+```bash
+php artisan migrate
+```
+
+Open:
+
+```text
+app/Models/Task.php
+```
+
+```php
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class Task extends Model
+{
+    protected $fillable = [
+        'title',
+        'description',
+        'priority'
+    ];
+}
+```
+
+### Explanation
+
+Creates the Task model and database table structure for storing task records.
+
+---
+
+# STEP 6: Create Controller
+
+Run:
+
+```bash
+php artisan make:controller TaskController
+```
+
+Open:
+
+```text
+app/Http/Controllers/TaskController.php
+```
+
+```php
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+use App\Models\Task;
+
+class TaskController extends Controller
+{
+    // DISPLAY TASKS
+    public function index(Request $request)
+    {
+        $search = $request->search;
+
+        $tasks = Task::when($search, function ($query) use ($search) {
+
+            $query->where('title', 'LIKE', "%{$search}%");
+
+        })->latest()->get();
+
+        return view('tasks.index', compact('tasks'));
+    }
+
+    // CREATE PAGE
+    public function create()
+    {
+        return view('tasks.create');
+    }
+
+    // STORE TASK
+    public function store(Request $request)
+    {
+        $request->validate([
+            'title' => 'required'
+        ]);
+
+        Task::create($request->all());
+
+        return redirect()->route('tasks.index');
+    }
+
+    // EDIT PAGE
+    public function edit(Task $task)
+    {
+        return view('tasks.edit', compact('task'));
+    }
+
+    // UPDATE TASK
+    public function update(Request $request, Task $task)
+    {
+        $task->update($request->all());
+
+        return redirect()->route('tasks.index');
+    }
+
+    // DELETE TASK
+    public function destroy(Task $task)
+    {
+        $task->delete();
+
+        return redirect()->route('tasks.index');
+    }
+}
+```
+
+### Explanation
+
+Creates TaskController to manage CRUD operations and live search functionality.
+
+---
+
+# STEP 7: Create Laravel Task
+
+Run:
+
+```bash
+php artisan make:task DemoTask -c
+```
+
+Open:
+
+```text
+app/Tasks/DemoTask.php
+```
+
+```php
+<?php
+
+namespace App\Tasks;
+
+use ProtoneMedia\LaravelTaskRunner\Task;
+
+class DemoTask extends Task
+{
+    public function render(): string
+    {
+        return 'php artisan inspire';
+    }
+}
+```
+
+### Explanation
+
+Creates a custom Laravel Task Runner task to execute Artisan commands.
+
+---
+
+# STEP 8: Route Setup
+
+Edit:
+
+```text
+routes/web.php
+```
+
+```php
+<?php
+
+use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\TaskController;
+use App\Tasks\DemoTask;
+
+Route::get('/', function () {
+    return redirect('/tasks');
+});
+
+Route::resource('tasks', TaskController::class);
+
+// TASK RUNNER TEST
+Route::get('/run-task', function () {
+
+    $output = DemoTask::dispatch();
+
+    return response()->json([
+        'exit_code' => $output->getExitCode(),
+        'successful' => $output->isSuccessful(),
+        'message' => 'Laravel Task Runner Executed Successfully'
+    ]);
+});
+```
+
+### Explanation
+
+Defines routes for CRUD operations and Task Runner execution testing.
+
+---
+
+# STEP 9: Blade Views
+
+## resources/views/tasks/index.blade.php
+
+Features:
+- Task List
+- Live Search
+- Edit Button
+- Delete Button
+- Add Task Button
+
+---
+
+## resources/views/tasks/create.blade.php
+
+Features:
+- Add Task Form
+- Validation
+- UI Styling
+
+---
+
+## resources/views/tasks/edit.blade.php
+
+Features:
+- Edit Task Form
+- Update Task
+- Styled UI
+
+---
+
+# STEP 10: Run Project
+
+Start development server:
+
+```bash
+php artisan serve
+```
+
+Open browser:
+
+```text
+http://127.0.0.1:8000/tasks
+```
+#Output 
+<img width="1214" height="568" alt="image" src="https://github.com/user-attachments/assets/4ba29ac2-8f9b-46c4-bf92-99d81d89666d" />
+
+
+Run task route:
+
+```text
+http://127.0.0.1:8000/run-task
+```
+# Expected Task Runner Output
+<img width="787" height="412" alt="image" src="https://github.com/user-attachments/assets/61c6b945-8be8-4c8b-a564-65d5fa53338a" />
+```
+
+---
+
+# Project Folder Structure
+
+```text
+PHP_laravel12_laravel_task_runnerrr/
+│
+├── app/
+│   ├── Http/
+│   │   └── Controllers/
+│   │       └── TaskController.php
+│   │
+│   ├── Models/
+│   │   └── Task.php
+│   │
+│   └── Tasks/
+│       └── DemoTask.php
+│
+├── bootstrap/
+│
+├── config/
+│   └── task-runner.php
+│
+├── database/
+│   ├── migrations/
+│   │   └── xxxx_create_tasks_table.php
+│   └── seeders/
+│
+├── public/
+│
+├── resources/
+│   └── views/
+│       └── tasks/
+│           ├── index.blade.php
+│           ├── create.blade.php
+│           └── edit.blade.php
+│
+├── routes/
+│   └── web.php
+│
+├── storage/
+│
+├── tests/
+│
+├── vendor/
+│
+├── .env
+├── artisan
+├── composer.json
+├── composer.lock
+└── README.md
+```
+
+
