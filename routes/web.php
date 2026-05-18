@@ -3,12 +3,25 @@
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\TaskController;
+use App\Tasks\DemoTask;
 
+Route::get('/run-task', function () {
+
+    $output = DemoTask::dispatch();
+
+    return response()->json([
+        'exit_code' => $output->getExitCode(),
+        'successful' => $output->isSuccessful(),
+        'message' => 'Laravel Task Runner Executed Successfully'
+    ]);
+
+});
 
 
 Route::get('/', function () {
     return view('welcome');
 });
+
 
 Route::resource('tasks', TaskController::class);
 
